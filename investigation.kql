@@ -1,0 +1,17 @@
+// Run each query separately in workspace Logs. Adjust the time range for another test.
+AzureActivity
+| where TimeGenerated between (datetime(2026-12-13T07:44:00Z) .. datetime(2026-12-13T07:47:00Z))
+| where ResourceGroup =~ "REPLACE_WITH_LAB_GROUP"
+| where OperationNameValue =~ "Microsoft.Resources/tags/write"
+| where ActivityStatusValue =~ "Success"
+| extend Ingested = ingestion_time()
+| summarize Records=count(), UniqueIDs=dcount(CorrelationId), FirstIngestion=min(Ingested), LastIngestion=max(Ingested) by TimeGenerated
+
+SecurityIncident
+| where TimeGenerated between (datetime(2026-12-13) .. datetime(2026-12-14))
+| where IncidentNumber in (1,2)
+| summarize arg_max(TimeGenerated, *) by IncidentNumber
+| mv-expand AlertIds to typeof(string)
+| join kind=inner (SecurityAlert | project SystemAlertId, StartTime, AlertTime=TimeGenerated) on $left.AlertIds == $right.SystemAlertId
+| project IncidentNumber, EventTime=StartTime, AlertTime, IncidentTime=CreatedTime, Status
+| order by IncidentNumber asc

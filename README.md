@@ -1,2 +1,35 @@
-# soc-automation-lab
-Created an Azure SOC Automation Lab to demonstrate end-to-end cloud security operations. Azure Activity Logs capture a resource group tag change, Microsoft Sentinel generates an incident, and an automation rule creates a task to verify the change was authorized.
+# Microsoft Sentinel SOC automation lab
+
+I tested whether a resource group tag change in my Azure lab would create a Sentinel incident and a task to verify authorization. I deployed the rules with Python and Azure CLI, corrected a missed detection and verified the expected task on Incident 2.
+
+**Lab validation complete · December 13, 2026**  
+Both incidents were New at the last check. The second alert remains an open tuning question.
+
+## Why the first test failed
+
+Azure Activity Logs reached Log Analytics. The scheduled rule ran successfully, but my tag-write condition required a resource ID ending in `/providers/Microsoft.Resources/tags/default`. The events carried the parent resource group ID. I changed the filter to accept either exact path within the lab group. The historical query matched four tag writes with timing filters relaxed. I then made a fresh change.
+
+![Original comparison returned false four times](miss.png)
+
+![Historical test and verified correction](repair.png)
+
+## Retest results
+
+I joined SecurityIncident.AlertIds to SecurityAlert.SystemAlertId. Times are UTC on December 13, 2026.
+
+| Incident | Event | Alert | Incident created | Task |
+|---|---|---|---|---|
+| 1 | 07:45:22.022 | 08:00:07.052 | 08:00:27.593 | Unverified |
+| 2 | 07:45:22.022 | 08:06:13.050 | 08:06:32.556 | Present |
+
+![Two incident rows share the same event time](times.png)
+
+![Cloud Shell reports the expected task on Incident 2](task.png)
+
+The activity query returned one successful matching record and one distinct correlation ID. Ingestion occurred at 07:56:14.380, about 10 minutes 52 seconds after the change. The first incident appeared about 15 minutes 6 seconds after the change. Both alerts reference the same timestamp. I would compare rule runs and source event identifiers before deciding whether to suppress anything.
+
+[Rule verification](rules.png) · [Incident 1 details](incident.png) · [KQL investigation](investigation.kql)
+
+Screenshots are original result excerpts. Account details, resource identifiers and unrelated terminal output are excluded.
+
+**Secure by design. Validated through practice. Sanitize Sensitive Data.**
