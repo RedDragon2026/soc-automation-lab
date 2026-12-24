@@ -1,0 +1,10 @@
+// Query metadata only; do not export the underlying compressed event snapshots.
+SecurityAlert
+| where TimeGenerated >= ago(24h)
+| where AlertName =~ "SOC-IR-001 - Lab tag change"
+| summarize arg_max(TimeGenerated, *) by SystemAlertId
+| extend P=todynamic(ExtendedProperties)
+| project AlertTime=TimeGenerated, EventTime=StartTime,
+    RunStart=tostring(P["Query Start Time UTC"]),
+    RunEnd=tostring(P["Query End Time UTC"])
+| order by AlertTime asc

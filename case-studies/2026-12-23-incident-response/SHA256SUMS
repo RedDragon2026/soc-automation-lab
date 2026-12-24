@@ -1,0 +1,15 @@
+2cf3cc6423060d1e4134528f7c697f406a434e783661afedb696eb5f03077379  ./EVIDENCE-REVIEW.md
+ff089f06bff6cec8df399bfbfa3048363c6e717e1b282e4993b881254e88cfef  ./INCIDENT-RECORD.md
+2911de8021b91724ee351d7dbe78103b45134203eca3205ef99ad8d42fb09b0f  ./README.md
+680ac72006d88039217542393dd07d04359c488dfe10244cd730e2cc663d307f  ./evidence/01-sentinel-incidents.png
+ed25ef2321957cea90013d632e20c41be76198ef1c3010942163377fd7c2f8bb  ./evidence/02-alert-event-correlation.png
+eab007cef8d4bab647b76d19a14dc4786c365f03626e9371678ee06167e8d3cf  ./evidence/03-rule-run-windows.png
+3257c6c713c94283f5b7b2c77865f87c607849230e6173a2c9a0e0173326c279  ./evidence/04-unchanged-rule-verification.png
+e8656f5fe7dc6be8dca55c9d7089c8d00051fa4b37709f73006e9358f6f6f886  ./evidence/05-revised-rule-validation.png
+aa81cb9e13e7099a870bf08760e17f9b6b70e42e7115f0f16eeb717a0981aa8a  ./evidence/06-administrative-diagnostic-export.png
+f6eab96f2550605c3585d4e0ec5b45b7192a4f575974736a953c2cea80876afd  ./evidence/07-initial-telemetry-validation.png
+ed006cde9c6c1c97266aba1f7214b2442fc0271cc766058768965ef8d391dfbd  ./evidence/08-rule-creation.png
+3402563b32a7491fe50ff5a568217157bfc8be9940e5c86a1662a9048dfef2ca  ./evidence/09-incident-closure-redacted.png
+0afb1273736d2838d5430cea6bac3b6770c736bb98257918959ed84aab96d26d  ./queries/compare-rule-runs.kql
+6405f8d2b1289427a4557ad78567e3ef41fc57b36001a72ec9698e04288dfb5e  ./queries/detection.kql
+e26d7694d8db202f4273596936353354de4a4efad3df90674aa917086d044680  ./queries/validate-retest.kql

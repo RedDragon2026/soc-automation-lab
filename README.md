@@ -1,5 +1,13 @@
 # Microsoft Sentinel SOC automation lab
 
+## Phase 2 — live SOC investigation and detection tuning (December 23, 2026)
+
+[Read the completed incident-response case study](case-studies/2026-12-23-incident-response/README.md).
+
+I built a separate Azure training workspace, detected authorized administrative changes, investigated why three operations generated six alerts, and verified a revised ingestion-time filter against two new operations. Both new events produced one alert each, and I documented and closed a training incident. This is a follow-up exercise in a separate workspace, not a retest of the original December 13 rule or proof of production effectiveness.
+
+## Phase 1 — automation and investigation task (December 13, 2026)
+
 I tested whether a resource group tag change in my Azure lab would create a Sentinel incident and a task to verify authorization. I deployed the rules with Python and Azure CLI, corrected a missed detection and verified the expected task on Incident 2.
 
 **Lab validation complete · December 13, 2026**  
@@ -33,3 +41,4 @@ The activity query returned one successful matching record and one distinct corr
 Screenshots are original result excerpts. Account details, resource identifiers and unrelated terminal output are excluded.
 
 **Secure by design. Validated through practice. Sanitize Sensitive Data.**
+

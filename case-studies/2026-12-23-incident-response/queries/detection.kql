@@ -1,0 +1,10 @@
+// Representative scoped rule logic; the saved retest alert metadata confirms the upper-bound condition.
+// Schedule every 5 minutes, lookback 30 minutes. Low severity; no blanket suppression.
+AzureActivity
+| where TimeGenerated >= ago(30m)
+| where ingestion_time() > ago(5m) and ingestion_time() <= now()
+| where ResourceGroup =~ "rg-soc-ir-lab" or _ResourceId contains "/resourcegroups/rg-soc-ir-lab"
+| where OperationNameValue =~ "MICROSOFT.RESOURCES/TAGS/WRITE"
+| where ActivityStatusValue =~ "Success"
+| summarize arg_max(TimeGenerated, *) by CorrelationId
+| project TimeGenerated, CorrelationId, Caller, OperationNameValue, ActivityStatusValue, ResourceGroup

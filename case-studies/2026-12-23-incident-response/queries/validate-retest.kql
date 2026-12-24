@@ -1,0 +1,20 @@
+// UTC cutoff for Baseline-006. No private alert IDs or caller values projected.
+let StartAt = datetime(2026-12-24T05:08:00Z);
+let Alerts = SecurityAlert
+| where TimeGenerated >= StartAt
+| where AlertName =~ "SOC-IR-001 - Lab tag change"
+| summarize arg_max(TimeGenerated, *) by SystemAlertId
+| extend P=todynamic(ExtendedProperties)
+| extend Q=coalesce(tostring(P["OriginalQuery"]), tostring(P["Original Query"]))
+| summarize AlertCount=count(), RevisedQueryCount=countif(Q contains "ingestion_time() <= now()") by EventTime=StartTime;
+AzureActivity
+| where TimeGenerated >= StartAt
+| where ResourceGroup =~ "rg-soc-ir-lab" or _ResourceId contains "/resourcegroups/rg-soc-ir-lab"
+| where OperationNameValue =~ "MICROSOFT.RESOURCES/TAGS/WRITE"
+| where ActivityStatusValue =~ "Success"
+| extend IngestedAt=ingestion_time()
+| summarize arg_max(TimeGenerated, *) by CorrelationId
+| project EventTime=TimeGenerated, IngestedAt
+| join kind=leftouter Alerts on EventTime
+| project EventTime, IngestedAt, AlertCount=coalesce(AlertCount, 0), RevisedQueryCount=coalesce(RevisedQueryCount, 0)
+| order by EventTime asc
