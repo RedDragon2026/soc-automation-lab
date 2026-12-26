@@ -1,0 +1,7 @@
+// Sanitized copy of the original lab query. Replace <LAB_HOST_PREFIX> with the authorized lab host prefix.
+// Replace <ANALYST_IP> with the authorized analyst IP
+SecurityEvent
+| where Computer startswith "<LAB_HOST_PREFIX>"
+| where EventID == 4624 and LogonType in (3, 7, 10)
+| where IpAddress !in ("", "-", "<ANALYST_IP>")
+| summarize Logins = count() by Account, IpAddress

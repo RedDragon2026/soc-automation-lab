@@ -1,5 +1,11 @@
 # Microsoft Sentinel SOC automation lab
 
+## Phase 3 — Azure RDP honeypot and incident response (December 25–26, 2026)
+
+[Read the Azure RDP honeypot case study](case-studies/2026-12-26-rdp-honeypot/README.md) · [Incident report](case-studies/2026-12-26-rdp-honeypot/INCIDENT-REPORT.md)
+
+I used a Windows Server 2022 VM in my Azure for Students lab to observe RDP authentication activity and investigate the results in Microsoft Sentinel. I validated event collection with authorized test logons, restricted outbound internet traffic, and then monitored a limited period of public exposure. The findings query returned 574 failed logons from seven external source IPs, including 564 from one source (98.3%). The 24-hour workspace overview showed 108 incidents, all closed; this is not a count of unique attacks. I restricted inbound RDP again, deallocated the VM, disabled the detection rule and removed the lab resources. My main lesson was that overlapping detection windows can create repeat incidents. The revised schedule and alert grouping are recommendations for a future retest, not validated changes.
+
 ## Phase 2 — live SOC investigation and detection tuning (December 23, 2026)
 
 [Read the completed incident-response case study](case-studies/2026-12-23-incident-response/README.md).
@@ -41,4 +47,3 @@ The activity query returned one successful matching record and one distinct corr
 Screenshots are original result excerpts. Account details, resource identifiers and unrelated terminal output are excluded.
 
 **Secure by design. Validated through practice. Sanitize Sensitive Data.**
-

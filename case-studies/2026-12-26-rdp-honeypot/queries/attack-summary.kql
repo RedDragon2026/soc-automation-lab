@@ -1,0 +1,9 @@
+// Sanitized copy of the original lab query. Replace <LAB_HOST_PREFIX> with the authorized lab host prefix.
+// Replace <ANALYST_IP> with the authorized analyst IP
+SecurityEvent
+| where Computer startswith "<LAB_HOST_PREFIX>"
+| where EventID == 4625 and IpAddress != "<ANALYST_IP>"
+| summarize Attempts = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated),
+    UsernamesTried = dcount(TargetUserName), Sample = make_set(TargetUserName, 10)
+    by IpAddress
+| sort by Attempts desc

@@ -1,0 +1,8 @@
+// Sanitized copy of the original lab query. Replace <LAB_HOST_PREFIX> with the authorized lab host prefix.
+SecurityEvent
+| where Computer startswith "<LAB_HOST_PREFIX>"
+| where EventID == 4625 and LogonType in (3, 10)
+| summarize Failures = count(), Accounts = make_set(Account),
+    FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated)
+    by IpAddress, Computer
+| where Failures >= 4
